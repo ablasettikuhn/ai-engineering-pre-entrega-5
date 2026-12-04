@@ -1,0 +1,281 @@
+{
+  "generado": "2026-12-04T09:53:50",
+  "llm_provider": "google_genai",
+  "llm_model": "gemini-3.5-flash-lite",
+  "recursion_limit": 10,
+  "turnos": [
+    {
+      "thread_id": "demo-20261204-095318-socia-laura",
+      "usuario": "Hola, soy Laura Méndez. ¿Tengo la cuota al día y en qué actividades estoy anotada?",
+      "pasos": [
+        {
+          "nodo": "agente",
+          "tipo": "accion",
+          "herramienta": "buscar_socio",
+          "args": {
+            "nombre": "Laura Méndez"
+          }
+        },
+        {
+          "nodo": "tools",
+          "tipo": "observacion",
+          "herramienta": "buscar_socio",
+          "resultado": {
+            "encontrado": true,
+            "socio": {
+              "numero_socio": 1001,
+              "nombre": "Laura Méndez",
+              "email": "l***@example.com",
+              "socio_desde": "2023-12-04"
+            }
+          }
+        },
+        {
+          "nodo": "agente",
+          "tipo": "accion",
+          "herramienta": "consultar_membresia",
+          "args": {
+            "numero_socio": 1001
+          }
+        },
+        {
+          "nodo": "agente",
+          "tipo": "accion",
+          "herramienta": "consultar_inscripciones",
+          "args": {
+            "numero_socio": 1001
+          }
+        },
+        {
+          "nodo": "tools",
+          "tipo": "observacion",
+          "herramienta": "consultar_membresia",
+          "resultado": {
+            "numero_socio": 1001,
+            "estado": "activa",
+            "vencimiento": "2026-12-24",
+            "cuotas_adeudadas": 0,
+            "plan_id": "COMPLETO",
+            "plan": "Completo",
+            "cuota_mensual": 52000,
+            "incluye": "Gimnasio, pileta y todas las clases",
+            "dias_para_vencer": 20,
+            "saldo_adeudado": 0,
+            "al_dia": true
+          }
+        },
+        {
+          "nodo": "tools",
+          "tipo": "observacion",
+          "herramienta": "consultar_inscripciones",
+          "resultado": {
+            "numero_socio": 1001,
+            "inscripciones": [
+              {
+                "actividad": "Natación adultos",
+                "dias": "martes y jueves",
+                "horario": "19:00",
+                "profesor": "Paula Sosa",
+                "estado": "confirmada"
+              },
+              {
+                "actividad": "Yoga",
+                "dias": "sábado",
+                "horario": "10:00",
+                "profesor": "Julián Vera",
+                "estado": "confirmada"
+              }
+            ],
+            "cantidad": 2
+          }
+        },
+        {
+          "nodo": "agente",
+          "tipo": "respuesta_final",
+          "texto": "¡Hola, Laura! Sí, tenés tu cuota al día. Tu plan es el **Completo** (vence el 24/12/2026) y no tenés deudas.\n\nEstás anotada en las siguientes actividades:\n- **Natación adultos**: martes y jueves a las 19:00 (Prof. Paula Sosa) - Confirmada.\n- **Yoga**: sábado a las 10:00 (Prof. Julián Vera) - Confirmada.\n\n¿Te puedo ayudar con algo más?"
+        }
+      ],
+      "respuesta": "¡Hola, Laura! Sí, tenés tu cuota al día. Tu plan es el **Completo** (vence el 24/12/2026) y no tenés deudas.\n\nEstás anotada en las siguientes actividades:\n- **Natación adultos**: martes y jueves a las 19:00 (Prof. Paula Sosa) - Confirmada.\n- **Yoga**: sábado a las 10:00 (Prof. Julián Vera) - Confirmada.\n\n¿Te puedo ayudar con algo más?",
+      "llamadas_en_turno": 3,
+      "llamadas_acumuladas_thread": 3,
+      "error": null
+    },
+    {
+      "thread_id": "demo-20261204-095318-socia-laura",
+      "usuario": "¿Y cuándo fue mi último pago y de cuánto?",
+      "pasos": [
+        {
+          "nodo": "agente",
+          "tipo": "accion",
+          "herramienta": "consultar_pagos",
+          "args": {
+            "numero_socio": 1001,
+            "limite": 1
+          }
+        },
+        {
+          "nodo": "tools",
+          "tipo": "observacion",
+          "herramienta": "consultar_pagos",
+          "resultado": {
+            "numero_socio": 1001,
+            "pagos": [
+              {
+                "fecha": "2026-11-24",
+                "monto": 52000,
+                "concepto": "Cuota mensual plan Completo",
+                "medio": "transferencia"
+              }
+            ],
+            "cantidad": 1,
+            "total": 52000
+          }
+        },
+        {
+          "nodo": "agente",
+          "tipo": "respuesta_final",
+          "texto": "Tu último pago fue el **24/11/2026** por un monto de **$52.000**, en concepto de la cuota mensual del plan Completo (mediante transferencia)."
+        }
+      ],
+      "respuesta": "Tu último pago fue el **24/11/2026** por un monto de **$52.000**, en concepto de la cuota mensual del plan Completo (mediante transferencia).",
+      "llamadas_en_turno": 1,
+      "llamadas_acumuladas_thread": 4,
+      "error": null
+    },
+    {
+      "thread_id": "demo-20261204-095318-socia-laura",
+      "usuario": "¿Hay lugar en funcional los miércoles? ¿Mi plan lo incluye?",
+      "pasos": [
+        {
+          "nodo": "agente",
+          "tipo": "accion",
+          "herramienta": "buscar_actividades",
+          "args": {
+            "dia": "miércoles",
+            "nombre": "funcional"
+          }
+        },
+        {
+          "nodo": "tools",
+          "tipo": "observacion",
+          "herramienta": "buscar_actividades",
+          "resultado": {
+            "actividades": [
+              {
+                "actividad": "Funcional",
+                "dias": "lunes y miércoles",
+                "horario": "18:00",
+                "profesor": "Nicolás Ibarra",
+                "cupos_disponibles": 3,
+                "planes_que_la_incluyen": [
+                  "COMPLETO",
+                  "GIMNASIO",
+                  "FAMILIAR",
+                  "ESTUDIANTE"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "nodo": "agente",
+          "tipo": "respuesta_final",
+          "texto": "¡Sí, Laura! \n\n- **¿Hay lugar?** Sí, quedan **3 cupos disponibles** para las clases de Funcional los lunes y miércoles a las 18:00 (Prof. Nicolás Ibarra).\n- **¿Tu plan lo incluye?** Sí, tu plan actual (**Completo**) incluye esta actividad."
+        }
+      ],
+      "respuesta": "¡Sí, Laura! \n\n- **¿Hay lugar?** Sí, quedan **3 cupos disponibles** para las clases de Funcional los lunes y miércoles a las 18:00 (Prof. Nicolás Ibarra).\n- **¿Tu plan lo incluye?** Sí, tu plan actual (**Completo**) incluye esta actividad.",
+      "llamadas_en_turno": 1,
+      "llamadas_acumuladas_thread": 5,
+      "error": null
+    },
+    {
+      "thread_id": "demo-20261204-095318-socio-martin",
+      "usuario": "Hola, soy Martín García. ¿Debo alguna cuota?",
+      "pasos": [
+        {
+          "nodo": "agente",
+          "tipo": "accion",
+          "herramienta": "buscar_socio",
+          "args": {
+            "nombre": "Martín García"
+          }
+        },
+        {
+          "nodo": "tools",
+          "tipo": "observacion",
+          "herramienta": "buscar_socio",
+          "resultado": {
+            "ambiguo": true,
+            "cantidad_coincidencias": 2,
+            "mensaje": "Hay más de un socio con ese nombre. Pedí el número de socio o el email."
+          }
+        },
+        {
+          "nodo": "agente",
+          "tipo": "respuesta_final",
+          "texto": "Hay más de un socio registrado con el nombre Martín García. ¿Podrías indicarme tu número de socio o tu dirección de correo electrónico para poder buscarlo correctamente?"
+        }
+      ],
+      "respuesta": "Hay más de un socio registrado con el nombre Martín García. ¿Podrías indicarme tu número de socio o tu dirección de correo electrónico para poder buscarlo correctamente?",
+      "llamadas_en_turno": 1,
+      "llamadas_acumuladas_thread": 1,
+      "error": null
+    },
+    {
+      "thread_id": "demo-20261204-095318-socio-martin",
+      "usuario": "Mi número de socio es 1003.",
+      "pasos": [
+        {
+          "nodo": "agente",
+          "tipo": "accion",
+          "herramienta": "consultar_membresia",
+          "args": {
+            "numero_socio": 1003
+          }
+        },
+        {
+          "nodo": "tools",
+          "tipo": "observacion",
+          "herramienta": "consultar_membresia",
+          "resultado": {
+            "numero_socio": 1003,
+            "estado": "vencida",
+            "vencimiento": "2026-10-20",
+            "cuotas_adeudadas": 2,
+            "plan_id": "FAMILIAR",
+            "plan": "Familiar",
+            "cuota_mensual": 89000,
+            "incluye": "Plan Completo para hasta 4 integrantes",
+            "dias_para_vencer": -45,
+            "saldo_adeudado": 178000,
+            "al_dia": false
+          }
+        },
+        {
+          "nodo": "agente",
+          "tipo": "respuesta_final",
+          "texto": "Hola Martín. Tu membresía se encuentra **vencida** desde el 20/10/2026. \n\nTenés **2 cuotas adeudadas** correspondientes a tu plan *Familiar*, con un saldo total adeudado de $178.000 (cada cuota es de $89.000). \n\nPara regularizar tu situación y realizar el pago, por favor acercate a la secretaría del club."
+        }
+      ],
+      "respuesta": "Hola Martín. Tu membresía se encuentra **vencida** desde el 20/10/2026. \n\nTenés **2 cuotas adeudadas** correspondientes a tu plan *Familiar*, con un saldo total adeudado de $178.000 (cada cuota es de $89.000). \n\nPara regularizar tu situación y realizar el pago, por favor acercate a la secretaría del club.",
+      "llamadas_en_turno": 1,
+      "llamadas_acumuladas_thread": 2,
+      "error": null
+    },
+    {
+      "thread_id": "demo-20261204-095318-sin-contexto",
+      "usuario": "¿Y cuándo fue mi último pago?",
+      "pasos": [
+        {
+          "nodo": "agente",
+          "tipo": "respuesta_final",
+          "texto": "Para poder decirte cuándo fue tu último pago, necesito saber quién sos. ¿Me podrías indicar tu **número de socio** o el **email** con el que estás registrado?"
+        }
+      ],
+      "respuesta": "Para poder decirte cuándo fue tu último pago, necesito saber quién sos. ¿Me podrías indicar tu **número de socio** o el **email** con el que estás registrado?",
+      "llamadas_en_turno": 0,
+      "llamadas_acumuladas_thread": 0,
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+09:53:19 | [thread=demo-20261204-095318-socia-laura] Usuario: Hola, soy Laura Méndez. ¿Tengo la cuota al día y en qué actividades estoy anotada?
+09:53:19 |   → El agente decide usar: buscar_socio(nombre='Laura Méndez')
+09:53:20 |   → La herramienta buscar_socio devuelve: {"encontrado": true, "socio": {"numero_socio": 1001, "nombre": "Laura Méndez", "email": "l***@example.com", "socio_desde": "2023-12-04"}}
+09:53:24 |   → El agente decide usar: consultar_membresia(numero_socio=1001)
+09:53:24 |   → El agente decide usar: consultar_inscripciones(numero_socio=1001)
+09:53:24 |   → La herramienta consultar_membresia devuelve: {"numero_socio": 1001, "estado": "activa", "vencimiento": "2026-12-24", "cuotas_adeudadas": 0, "plan_id": "COMPLETO", "plan": "Completo", "cuota_mensual": 52000, "incluye": "Gimnasio, pileta y todas las clases", "dias_para_vencer": 20, "saldo_adeudado": 0, "al_dia": true}
+09:53:24 |   → La herramienta consultar_inscripciones devuelve: {"numero_socio": 1001, "inscripciones": [{"actividad": "Natación adultos", "dias": "martes y jueves", "horario": "19:00", "profesor": "Paula Sosa", "estado": "confirmada"}, {"actividad": "Yoga", "dias": "sábado", "horario": "10:00", "profesor": "Julián Vera", "estado": "confirmada"}], "cantidad": 2}
+09:53:25 |   → El agente razona: no necesita más herramientas → responde.
+09:53:25 | Respuesta: ¡Hola, Laura! Sí, tenés tu cuota al día. Tu plan es el **Completo** (vence el 24/12/2026) y no tenés deudas.
+
+Estás anotada en las siguientes actividades:
+- **Natación adultos**: martes y jueves a las 19:00 (Prof. Paula Sosa) - Confirmada.
+- **Yoga**: sábado a las 10:00 (Prof. Julián Vera) - Confirmada.
+
+¿Te puedo ayudar con algo más?
+09:53:25 | [thread=demo-20261204-095318-socia-laura] Usuario: ¿Y cuándo fue mi último pago y de cuánto?
+09:53:31 |   → El agente decide usar: consultar_pagos(numero_socio=1001, limite=1)
+09:53:31 |   → La herramienta consultar_pagos devuelve: {"numero_socio": 1001, "pagos": [{"fecha": "2026-11-24", "monto": 52000, "concepto": "Cuota mensual plan Completo", "medio": "transferencia"}], "cantidad": 1, "total": 52000}
+09:53:32 |   → El agente razona: no necesita más herramientas → responde.
+09:53:32 | Respuesta: Tu último pago fue el **24/11/2026** por un monto de **$52.000**, en concepto de la cuota mensual del plan Completo (mediante transferencia).
+09:53:32 | [thread=demo-20261204-095318-socia-laura] Usuario: ¿Hay lugar en funcional los miércoles? ¿Mi plan lo incluye?
+09:53:35 |   → El agente decide usar: buscar_actividades(dia='miércoles', nombre='funcional')
+09:53:35 |   → La herramienta buscar_actividades devuelve: {"actividades": [{"actividad": "Funcional", "dias": "lunes y miércoles", "horario": "18:00", "profesor": "Nicolás Ibarra", "cupos_disponibles": 3, "planes_que_la_incluyen": ["COMPLETO", "GIMNASIO", "FAMILIAR", "ESTUDIANTE"]}]}
+09:53:37 |   → El agente razona: no necesita más herramientas → responde.
+09:53:37 | Respuesta: ¡Sí, Laura! 
+
+- **¿Hay lugar?** Sí, quedan **3 cupos disponibles** para las clases de Funcional los lunes y miércoles a las 18:00 (Prof. Nicolás Ibarra).
+- **¿Tu plan lo incluye?** Sí, tu plan actual (**Completo**) incluye esta actividad.
+09:53:37 | [thread=demo-20261204-095318-socio-martin] Usuario: Hola, soy Martín García. ¿Debo alguna cuota?
+09:53:41 |   → El agente decide usar: buscar_socio(nombre='Martín García')
+09:53:41 |   → La herramienta buscar_socio devuelve: {"ambiguo": true, "cantidad_coincidencias": 2, "mensaje": "Hay más de un socio con ese nombre. Pedí el número de socio o el email."}
+09:53:43 |   → El agente razona: no necesita más herramientas → responde.
+09:53:43 | Respuesta: Hay más de un socio registrado con el nombre Martín García. ¿Podrías indicarme tu número de socio o tu dirección de correo electrónico para poder buscarlo correctamente?
+09:53:43 | [thread=demo-20261204-095318-socio-martin] Usuario: Mi número de socio es 1003.
+09:53:44 |   → El agente decide usar: consultar_membresia(numero_socio=1003)
+09:53:44 |   → La herramienta consultar_membresia devuelve: {"numero_socio": 1003, "estado": "vencida", "vencimiento": "2026-10-20", "cuotas_adeudadas": 2, "plan_id": "FAMILIAR", "plan": "Familiar", "cuota_mensual": 89000, "incluye": "Plan Completo para hasta 4 integrantes", "dias_para_vencer": -45, "saldo_adeudado": 178000, "al_dia": false}
+09:53:48 |   → El agente razona: no necesita más herramientas → responde.
+09:53:48 | Respuesta: Hola Martín. Tu membresía se encuentra **vencida** desde el 20/10/2026. 
+
+Tenés **2 cuotas adeudadas** correspondientes a tu plan *Familiar*, con un saldo total adeudado de $178.000 (cada cuota es de $89.000). 
+
+Para regularizar tu situación y realizar el pago, por favor acercate a la secretaría del club.
+09:53:48 | [thread=demo-20261204-095318-sin-contexto] Usuario: ¿Y cuándo fue mi último pago?
+09:53:49 |   → El agente razona: no necesita más herramientas → responde.
+09:53:49 | Respuesta: Para poder decirte cuándo fue tu último pago, necesito saber quién sos. ¿Me podrías indicar tu **número de socio** o el **email** con el que estás registrado?

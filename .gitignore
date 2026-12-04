@@ -1,0 +1,16 @@
+# Secretos
+.env
+
+# Entorno virtual y caché
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Bases SQLite generadas al correr (se recrean solas)
+data/*.sqlite
+data/*.sqlite-*
+
+# Editor
+.vscode/
